@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AC&amp;C — Aldo Costamagna &amp; Compañía | Control de Sueldo</title>
+    <style>
+        /* Paleta oscura industrial con acento dorado oficial AC&C */
+        :root {
+            --bg-main: #0b1120;
+            --bg-header: #0f172a;
+            --bg-card: #1e293b;
+            --bg-input: #0b1120;
+            --border-color: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-gold: #F2D027;
+            --accent-green: #10b981;
+            --accent-blue: #3b82f6;
+            --accent-red: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.4;
+            padding-bottom: 56px;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        /* Encabezado centrado y simétrico */
+        header {
+            background-color: var(--bg-header);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .header-inner {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 14px 16px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+        }
+
+        .logo-badge {
+            background: #ffffff;
+            border: 2px solid var(--accent-gold);
+            border-radius: 12px;
+            padding: 6px 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.01em;
+            line-height: 1.2;
+        }
+
+        .brand-sub {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .sync-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: var(--bg-main);
+            color: #cbd5e1;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .sync-badge.live {
+            border-color: rgba(16, 185, 129, 0.55);
+            color: #6ee7b7;
+        }
+
+        .sync-badge.error {
+            border-color: rgba(239, 68, 68, 0.55);
+            color: #fca5a5;
+        }
+
+        .sync-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-gold);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .sync-badge.live .sync-dot {
+            background: var(--accent-green);
+        }
+
+        .sync-badge.error .sync-dot {
+            background: var(--accent-red);
+        }
+
+        .cloud-btn {
+            background: var(--bg-card);
+            border: 1px solid rgba(242, 208, 39, 0.5);
+            color: var(--accent-gold);
+            border-radius: 999px;
+            padding: 4px 11px;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .cloud-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Selector de Rol centrado en píldora */
+        .role-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            width: 100%;
+            max-width: 380px;
+            background: var(--bg-main);
+            padding: 4px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            margin: 0 auto;
+        }
+
+        .role-btn {
+            border: none;
+            border-radius: 999px;
+            padding: 8px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            background: transparent;
+            color: var(--text-muted);
+            text-align: center;
+            transition: all 0.15s ease;
+        }
+
+        .role-btn.active-emp {
+            background: var(--accent-blue);
+            color: #ffffff;
+        }
+
+        .role-btn.active-adm {
+            background: var(--accent-gold);
+            color: #0b1120;
+        }
+
+        /* Selector de Año centrado */
+        .year-selector {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: var(--bg-card);
+            border: 1px solid rgba(242, 208, 39, 0.45);
+            border-radius: 10px;
+            padding: 3px;
+            margin: 0 auto;
+        }
+
+        .year-btn {
+            width: 32px;
+            height: 30px;
+            border: none;
+            border-radius: 7px;
+            background: var(--bg-input);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .year-btn:active {
+            background: #334155;
+        }
+
+        #year-display {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--accent-gold);
+            min-width: 56px;
+            text-align: center;
+        }
+
+        /* Grilla simétrica de 12 Meses: 4 columnas móvil, 6 escritorio */
+        .months-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 600px) {
+            .months-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+        }
+
+        .month-btn {
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 8px 6px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            width: 100%;
+        }
+
+        .month-btn.active {
+            background: var(--accent-gold);
+            color: #0b1120;
+            border-color: var(--accent-gold);
+        }
+
+        /* Navegación de 3 pestañas iguales */
+        .tabs-nav {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            background: var(--bg-header);
+            border: 1px solid var(--border-color);
+            padding: 4px;
+            border-radius: 12px;
+            margin: 0 auto 14px;
+            width: 100%;
+        }
+
+        .tab-btn {
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 10px 6px;
+            border-radius: 9px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .tab-btn.active {
+            background: var(--bg-card);
+            color: #ffffff;
+            border-color: #475569;
+        }
+
+        /* Paneles de pestañas */
+        .tab-panel {
+            display: none;
+            width: 100%;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        /* Tarjetas y Saldo Principal */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .role-banner {
+            font-size: 12px;
+            padding: 9px 14px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            text-align: center;
+            border: 1px solid rgba(59, 130, 246, 0.35);
+            background: rgba(30, 58, 138, 0.25);
+            color: #bfdbfe;
+        }
+
+        .role-banner.admin-mode {
+            border-color: rgba(242, 208, 39, 0.45);
+            background: rgba(113, 63, 18, 0.25);
+            color: #fef08a;
+        }
+
+        .hero-card {
+            background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid #475569;
+            border-radius: 16px;
+            padding: 24px 16px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .hero-label {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .hero-amount {
+            font-size: 38px;
+            font-weight: 900;
+            color: var(--accent-green);
+            margin: 8px 0;
+            word-break: break-word;
+            line-height: 1.1;
+        }
+
+        .hero-amount.pending {
+            color: var(--accent-gold);
+        }
+
+        .hero-note {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Grilla 2x2 simétrica centrada en Resumen */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px 10px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .kpi-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        .kpi-val {
+            font-size: 19px;
+            font-weight: 900;
+            line-height: 1.15;
+            word-break: break-word;
+        }
+
+        .kpi-sub {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .val-green { color: var(--accent-green); }
+        .val-gold { color: var(--accent-gold); }
+        .val-blue { color: #60a5fa; }
+        .val-white { color: #ffffff; }
+
+        /* Botones */
+        .btn {
+            border: none;
+            border-radius: 10px;
+            padding: 11px 14px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--accent-green);
+            color: #022c22;
+        }
+
+        .btn-gold {
+            background: var(--accent-gold);
+            color: #0b1120;
+        }
+
+        .btn-blue {
+            background: var(--accent-blue);
+            color: #ffffff;
+        }
+
+        .btn-dark {
+            background: var(--bg-input);
+            color: #e2e8f0;
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.16);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            width: auto;
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .btn-sm {
+            width: auto;
+            padding: 5px 12px;
+            font-size: 11px;
+            border-radius: 8px;
+            background: var(--bg-input);
+            color: var(--accent-gold);
+            border: 1px solid rgba(242, 208, 39, 0.45);
+        }
+
+        .actions-stack {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .actions-row-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        @media (min-width: 480px) {
+            .actions-row-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Días y Horas */
+        .dias-header-card {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dias-badge {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--accent-green);
+            background: var(--bg-input);
+            padding: 5px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+        }
+
+        .day-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .day-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 9px;
+        }
+
+        .day-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .day-badge {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-input);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .day-badge.workday {
+            border-color: rgba(242, 208, 39, 0.45);
+            background: rgba(242, 208, 39, 0.08);
+        }
+
+        .day-dow {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .day-badge.workday .day-dow {
+            color: var(--accent-gold);
+        }
+
+        .day-num {
+            font-size: 12px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .day-ctrl {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .day-select {
+            background: var(--bg-input);
+            color: #ffffff;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            padding: 6px 8px;
+            font-size: 12px;
+            font-weight: 700;
+            width: 100%;
+            max-width: 185px;
+        }
+
+        .day-meta {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .day-pay {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text-muted);
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .day-pay.has-pay {
+            color: var(--accent-green);
+        }
+
+        .day-extras {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            padding-top: 9px;
+            border-top: 1px solid rgba(51, 65, 85, 0.7);
+        }
+
+        .extra-btn {
+            border: 1px solid var(--border-color);
+            background: var(--bg-input);
+            color: #e2e8f0;
+            border-radius: 8px;
+            padding: 8px 4px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .extra-btn.e50 {
+            color: var(--accent-gold);
+            border-color: rgba(242, 208, 39, 0.4);
+            background: rgba(242, 208, 39, 0.08);
+        }
+
+        .extra-btn.e100 {
+            color: #fb923c;
+            border-color: rgba(251, 146, 60, 0.4);
+            background: rgba(251, 146, 60, 0.08);
+        }
+
+        /* Pagos */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .stat-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 10px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .stat-val {
+            font-size: 19px;
+            font-weight: 900;
+            margin-top: 4px;
+        }
+
+        .payment-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px;
+            border-radius: 10px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            margin-bottom: 8px;
+        }
+
+        .pill {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 5px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: #cbd5e1;
+            margin-left: 4px;
+        }
+
+        .pill.admin {
+            color: var(--accent-gold);
+            border-color: rgba(242, 208, 39, 0.45);
+        }
+
+        .pill.emp {
+            color: #93c5fd;
+            border-color: rgba(59, 130, 246, 0.45);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 26px 14px;
+            border: 1px dashed #475569;
+            border-radius: 12px;
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Footer global centrado con botón de Reinicio protegido por PIN */
+        footer.app-footer {
+            max-width: 900px;
+            margin: 18px auto 0;
+            padding: 14px 16px 0;
+            text-align: center;
+            border-top: 1px solid rgba(51, 65, 85, 0.55);
+        }
+
+        .reset-btn-footer {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 12px;
+            font-weight: 700;
+            border-radius: 999px;
+            padding: 8px 16px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+
+        .reset-btn-footer:hover {
+            border-color: rgba(239, 68, 68, 0.5);
+            color: #fca5a5;
+        }
+
+        /* Formularios y Modales */
+        .form-group {
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            background: var(--bg-input);
+            color: #ffffff;
+            border: 1px solid #475569;
+            border-radius: 9px;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: inherit;
+        }
+
+        .form-textarea {
+            min-height: 92px;
+            font-size: 12px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            resize: vertical;
+        }
+
+        .pin-input {
+            text-align: center;
+            font-size: 22px;
+            letter-spacing: 0.35em;
+            font-weight: 900;
+            color: var(--accent-gold);
+            padding: 12px 8px;
+        }
+
+        .pin-error {
+            color: #f87171;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+            margin: 6px 0 10px;
+            min-height: 16px;
+        }
+
+        .pin-success {
+            color: var(--accent-green);
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+            margin: 6px 0 10px;
+            min-height: 16px;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .shake {
+            animation: shake 0.35s ease;
+            border-color: var(--accent-red) !important;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 60;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 440px;
+            background: var(--bg-card);
+            border: 1px solid #475569;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            margin: auto;
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .pin-mode-toggle {
+            background: none;
+            border: none;
+            color: var(--accent-gold);
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: underline;
+            cursor: pointer;
+            margin-top: 12px;
+            padding: 4px 8px;
+        }
+
+        /* Toast de notificación */
+        .toast {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0f172a;
+            color: #ffffff;
+            border: 1px solid var(--accent-green);
+            padding: 9px 18px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            z-index: 90;
+            white-space: nowrap;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+        }
+
+        .toast.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <!-- Logo Oficial AC&C centrado arriba -->
+            <div class="logo-badge">
+                <svg width="112" height="32" viewBox="0 0 215 62" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo oficial AC&amp;C">
+                    <path d="M29 9 L7 54 H18.5 L29 31.5 L39.5 54 H51 L29 9 Z" fill="#111111"/>
+                    <path d="M97 22 A21 21 0 1 0 97 44 L89 38 A11.5 11.5 0 1 1 89 28 Z" fill="#111111"/>
+                    <text x="125" y="53" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="56" fill="#F2D027">&amp;</text>
+                    <path d="M188 22 A21 21 0 1 0 188 44 L180 38 A11.5 11.5 0 1 1 180 28 Z" fill="#111111"/>
+                    <circle cx="204" cy="14" r="6" stroke="#111111" stroke-width="1.4" fill="none"/>
+                    <text x="204" y="17" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="7.5" fill="#111111">R</text>
+                </svg>
+            </div>
+
+            <div>
+                <h1 class="brand-title">AC&amp;C — Aldo Costamagna &amp; Compañía</h1>
+                <div class="brand-sub">
+                    <span>Metalúrgica · Santa Fe Capital</span>
+                    <span class="sync-badge" id="sync-badge">
+                        <span class="sync-dot"></span>
+                        <span id="sync-label">Modo Local</span>
+                    </span>
+                    <button type="button" class="cloud-btn" id="btn-open-cloud">Configurar Nube</button>
+                </div>
+            </div>
+
+            <!-- Selector de Rol centrado en píldora -->
+            <div class="role-bar">
+                <button type="button" class="role-btn active-emp" id="role-btn-emp">Vista Empleado</button>
+                <button type="button" class="role-btn" id="role-btn-adm">Vista Administración</button>
+            </div>
+
+            <!-- Selector de Año centrado -->
+            <div class="year-selector">
+                <button type="button" class="year-btn" id="btn-prev-year" aria-label="Año anterior">&lt;</button>
+                <span id="year-display">2026</span>
+                <button type="button" class="year-btn" id="btn-next-year" aria-label="Año siguiente">&gt;</button>
+            </div>
+
+            <!-- Grilla simétrica de los 12 meses -->
+            <div class="months-grid" id="months-grid"></div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Pestañas principales centradas (3 columnas iguales) -->
+        <nav class="tabs-nav">
+            <button type="button" class="tab-btn active" id="tab-btn-resumen">Resumen</button>
+            <button type="button" class="tab-btn" id="tab-btn-dias">Días y Horas</button>
+            <button type="button" class="tab-btn" id="tab-btn-pagos">Pagos</button>
+        </nav>
+
+        <!-- PESTAÑA 1: RESUMEN -->
+        <section class="tab-panel active" id="panel-resumen">
+            <div class="role-banner" id="role-banner">
+                Modo activo: <strong>Empleado</strong> · L-J 9 hs (08:00 a 17:00) | V 8 hs (08:00 a 16:00)
+            </div>
+
+            <div class="hero-card">
+                <p class="hero-label">Saldo a Cobrar Hoy</p>
+                <div class="hero-amount" id="res-saldo-hoy">$ 0,00</div>
+                <p class="hero-note" id="res-period-note">Diciembre 2026 · Valor hora normal: $ 0,00</p>
+            </div>
+
+            <!-- Desglose en grilla simétrica 2x2 centrada -->
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <span class="kpi-title">Sueldo Base</span>
+                    <span class="kpi-val val-white" id="res-sueldo-base">$ 790.000</span>
+                    <button type="button" class="btn btn-sm" id="btn-open-sueldo">Editar</button>
+                </div>
+
+                <div class="kpi-card">
+                    <span class="kpi-title">Deuda Anterior</span>
+                    <span class="kpi-val val-gold" id="res-deuda">$ 0,00</span>
+                    <button type="button" class="btn btn-sm" id="btn-open-deuda">Editar</button>
+                </div>
+
+                <div class="kpi-card">
+                    <span class="kpi-title">Total Devengado Mes</span>
+                    <span class="kpi-val val-green" id="res-devengado">$ 0,00</span>
+                    <span class="kpi-sub" id="res-horas-trabajadas">0 / 0 hs · +0 ext</span>
+                </div>
+
+                <div class="kpi-card">
+                    <span class="kpi-title">Total Pagado</span>
+                    <span class="kpi-val val-blue" id="res-pagado">$ 0,00</span>
+                    <span class="kpi-sub" id="res-pagos-count-sub">0 pagos cargados</span>
+                </div>
+            </div>
+
+            <!-- Botones de acción principales centrados y simétricos -->
+            <div class="actions-stack">
+                <button type="button" class="btn btn-primary" id="btn-open-pago">+ Registrar Pago / Adelanto</button>
+                <div class="actions-row-2">
+                    <button type="button" class="btn btn-blue" id="btn-copy-whatsapp-resumen">Copiar para WhatsApp</button>
+                    <button type="button" class="btn btn-dark" id="btn-export-csv-resumen">Exportar CSV</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PESTAÑA 2: DÍAS Y HORAS -->
+        <section class="tab-panel" id="panel-dias">
+            <div class="card dias-header-card">
+                <h2 id="dias-title" style="font-size:16px;font-weight:800;">Diciembre 2026</h2>
+                <span class="dias-badge" id="dias-counter">0 / 0 hs hábiles</span>
+                <p style="font-size:11px;color:#94a3b8;">Lunes a Jueves 9 hs (08:00 a 17:00) · Viernes 8 hs (08:00 a 16:00) · Extras 50% (1.5x) / 100% (2x)</p>
+                <div class="actions-row-2" style="width:100%;margin-top:4px;">
+                    <button type="button" class="btn btn-primary" id="btn-mark-all-worked">Marcar todos hábiles: Asistió</button>
+                    <button type="button" class="btn btn-dark" id="btn-mark-all-pending">Resetear hábiles</button>
+                </div>
+            </div>
+
+            <div id="days-list"></div>
+        </section>
+
+        <!-- PESTAÑA 3: PAGOS -->
+        <section class="tab-panel" id="panel-pagos">
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <p class="stat-label">Pagado este mes</p>
+                    <p class="stat-val val-blue" id="pagos-total-mes">$ 0,00</p>
+                </div>
+                <div class="stat-box">
+                    <p class="stat-label">Total histórico</p>
+                    <p class="stat-val val-green" id="pagos-total-hist">$ 0,00</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div style="text-align:center;margin-bottom:12px;">
+                    <h2 style="font-size:15px;font-weight:800;">Historial de Pagos y Adelantos</h2>
+                    <span id="pagos-count" style="font-size:11px;color:#94a3b8;font-weight:700;">0 registros</span>
+                </div>
+                <div id="payments-list"></div>
+            </div>
+
+            <div class="actions-stack">
+                <button type="button" class="btn btn-primary" id="btn-open-pago-tab">+ Registrar Pago / Adelanto</button>
+                <div class="actions-row-2">
+                    <button type="button" class="btn btn-blue" id="btn-copy-whatsapp">Copiar para WhatsApp</button>
+                    <button type="button" class="btn btn-dark" id="btn-export-csv">Exportar CSV</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- PIE DE PÁGINA CON BOTÓN PROTEGIDO POR PIN DE 6 DÍGITOS -->
+    <footer class="app-footer">
+        <button type="button" class="reset-btn-footer" id="btn-reset-all">🔒 Reiniciar todo a cero</button>
+    </footer>
+
+    <!-- MODAL: CONFIGURAR NUBE COMPARTIDA (FIREBASE FIRESTORE) -->
+    <div class="modal-backdrop" id="modal-cloud">
+        <div class="modal-box">
+            <h2 class="modal-title">☁️ Sincronización en Tiempo Real</h2>
+            <p style="font-size:12px;color:#94a3b8;margin-bottom:12px;">
+                Compartí el mismo <strong>Código de Planilla</strong> con administración para ver y editar los mismos datos en vivo. Si dejás las credenciales vacías, funciona en modo local.
+            </p>
+            <form id="form-cloud">
+                <div class="form-group">
+                    <label class="form-label" for="cloud-room-code">Código de Planilla compartido</label>
+                    <input type="text" id="cloud-room-code" class="form-input" placeholder="ACYC-SANTAFE-01" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="cloud-firebase-json">Configuración Firebase (JSON o JS object)</label>
+                    <textarea id="cloud-firebase-json" class="form-textarea" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
+                </div>
+                <div class="pin-error" id="cloud-error"></div>
+                <div class="pin-success" id="cloud-success"></div>
+                <div class="actions-stack" style="margin-top:8px;">
+                    <button type="submit" class="btn btn-gold">Conectar y Sincronizar</button>
+                    <button type="button" class="btn btn-dark" id="btn-cloud-disconnect">Usar solo Modo Local</button>
+                    <button type="button" class="btn btn-dark" id="btn-cancel-cloud">Cerrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: REGISTRAR PAGO / ADELANTO -->
+    <div class="modal-backdrop" id="modal-pago">
+        <div class="modal-box">
+            <h2 class="modal-title">Registrar Pago / Adelanto</h2>
+            <form id="form-pago">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="pago-fecha">Fecha</label>
+                        <input type="date" id="pago-fecha" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="pago-monto">Monto ($)</label>
+                        <input type="number" id="pago-monto" class="form-input" step="any" min="1" placeholder="Ej: 150000" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="pago-concepto">Nota / Concepto</label>
+                    <input type="text" id="pago-concepto" class="form-input" placeholder="Ej: Adelanto / Efectivo / Transferencia">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="pago-autor">Cargado por</label>
+                    <select id="pago-autor" class="form-input">
+                        <option value="Empleado">Empleado</option>
+                        <option value="Administración">Administración</option>
+                    </select>
+                </div>
+                <div class="form-row" style="margin-top:12px;">
+                    <button type="button" class="btn btn-dark" id="btn-cancel-pago">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Pago</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: EDITAR SUELDO BASE -->
+    <div class="modal-backdrop" id="modal-sueldo">
+        <div class="modal-box">
+            <h2 class="modal-title">Editar Sueldo Base Mensual</h2>
+            <form id="form-sueldo">
+                <div class="form-group">
+                    <label class="form-label" for="input-sueldo">Sueldo Base ($)</label>
+                    <input type="number" id="input-sueldo" class="form-input" step="any" min="1" required>
+                </div>
+                <div class="form-row" style="margin-top:12px;">
+                    <button type="button" class="btn btn-dark" id="btn-cancel-sueldo">Cancelar</button>
+                    <button type="submit" class="btn btn-gold">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: EDITAR DEUDA ANTERIOR -->
+    <div class="modal-backdrop" id="modal-deuda">
+        <div class="modal-box">
+            <h2 class="modal-title">Editar Deuda Anterior</h2>
+            <form id="form-deuda">
+                <div class="form-group">
+                    <label class="form-label" for="input-deuda">Deuda pendiente previa ($)</label>
+                    <input type="number" id="input-deuda" class="form-input" step="any" min="0" required>
+                </div>
+                <div class="form-row" style="margin-top:12px;">
+                    <button type="button" class="btn btn-dark" id="btn-cancel-deuda">Cancelar</button>
+                    <button type="submit" class="btn btn-gold">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: REINICIAR TODO CON PIN DE 6 DÍGITOS / CAMBIAR PIN DE 6 DÍGITOS -->
+    <div class="modal-backdrop" id="modal-reset">
+        <div class="modal-box">
+            <div id="reset-view-verify">
+                <h2 class="modal-title">🔒 Autorización con PIN (6 dígitos)</h2>
+                <p style="font-size:12px;color:#94a3b8;margin-bottom:12px;">
+                    Ingresá el PIN numérico de 6 dígitos para borrar pagos, deuda anterior y reiniciar los días a <strong>Por Trabajar</strong>.
+                </p>
+                <form id="form-reset-pin">
+                    <input
+                        type="password"
+                        inputmode="numeric"
+                        maxlength="6"
+                        pattern="[0-9]{6}"
+                        id="input-reset-pin"
+                        class="form-input pin-input"
+                        placeholder="••••••"
+                        autocomplete="off"
+                        required
+                    >
+                    <div class="pin-error" id="reset-pin-error"></div>
+                    <div class="form-row">
+                        <button type="button" class="btn btn-dark" id="btn-cancel-reset">Cancelar</button>
+                        <button type="submit" class="btn btn-danger" style="width:100%;">Confirmar Borrado</button>
+                    </div>
+                </form>
+                <button type="button" class="pin-mode-toggle" id="btn-go-change-pin">Cambiar PIN de 6 dígitos</button>
+            </div>
+
+            <div id="reset-view-change" style="display:none;">
+                <h2 class="modal-title">🔑 Cambiar PIN de 6 dígitos</h2>
+                <p style="font-size:12px;color:#94a3b8;margin-bottom:12px;">
+                    Ingresá tu PIN actual y definí el nuevo PIN numérico de exactamente 6 dígitos.
+                </p>
+                <form id="form-change-pin">
+                    <div class="form-group">
+                        <label class="form-label" for="input-pin-actual">PIN actual (6 dígitos)</label>
+                        <input
+                            type="password"
+                            inputmode="numeric"
+                            maxlength="6"
+                            pattern="[0-9]{6}"
+                            id="input-pin-actual"
+                            class="form-input pin-input"
+                            placeholder="••••••"
+                            autocomplete="off"
+                            required
+                        >
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="input-pin-nuevo">Nuevo PIN (6 dígitos)</label>
+                        <input
+                            type="password"
+                            inputmode="numeric"
+                            maxlength="6"
+                            pattern="[0-9]{6}"
+                            id="input-pin-nuevo"
+                            class="form-input pin-input"
+                            placeholder="••••••"
+                            autocomplete="off"
+                            required
+                        >
+                    </div>
+                    <div class="pin-error" id="change-pin-error"></div>
+                    <div class="pin-success" id="change-pin-success"></div>
+                    <div class="form-row">
+                        <button type="button" class="btn btn-dark" id="btn-back-to-reset">Volver</button>
+                        <button type="submit" class="btn btn-gold">Guardar PIN</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script type="module">
+        import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        document.addEventListener("DOMContentLoaded", function () {
+            var STORAGE_KEY = "acyc_sueldo_v12_sync";
+            var CLOUD_CFG_KEY = "acyc_cloud_cfg_v12";
+            var DEFAULT_PIN = "123456";
+            var DEFAULT_ROOM = "ACYC-SANTAFE-01";
+            var MESES_LARGOS = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+            var MESES_CORTOS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+            var DIAS_SEMANA = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+            var ESTADOS = ["Por Trabajar", "Asistió", "Falta / Licencia"];
+
+            var activeYear = 2026;
+            var activeMonth = 12;
+            var activeRole = "Empleado";
+            var toastTimer = null;
+
+            // Estado de sincronización en la nube
+            var cloudDb = null;
+            var cloudUnsub = null;
+            var cloudReady = false;
+            var applyingRemoteSnapshot = false;
+            var clientId = "cli_" + Math.random().toString(36).slice(2, 10);
+
+            function getMonthKey(year, month) {
+                return year + "-" + (month < 10 ? "0" + month : month);
+            }
+
+            // Esquema horario de la metalúrgica: Lunes a Jueves 9 hs (08:00 a 17:00), Viernes 8 hs (08:00 a 16:00)
+            function getStandardHours(dow) {
+                if (dow >= 1 && dow <= 4) return 9;
+                if (dow === 5) return 8;
+                return 0;
+            }
+
+            function isValidPin6(pin) {
+                return typeof pin === "string" && /^\d{6}$/.test(pin);
+            }
+
+            function sanitizeRoomCode(raw) {
+                var clean = String(raw || DEFAULT_ROOM).trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+                return clean || DEFAULT_ROOM;
+            }
+
+            function createMonthDays(year, month) {
+                var totalDays = new Date(year, month, 0).getDate();
+                var arr = [];
+                for (var d = 1; d <= totalDays; d++) {
+                    var dow = new Date(year, month - 1, d).getDay();
+                    arr.push({
+                        dia: d,
+                        dow: dow,
+                        estado: "Por Trabajar",
+                        extra50: 0,
+                        extra100: 0
+                    });
+                }
+                return arr;
+            }
+
+            function createEmptyState(pinToKeep) {
+                var months = {};
+                for (var m = 1; m <= 12; m++) {
+                    months[getMonthKey(2026, m)] = createMonthDays(2026, m);
+                }
+                return {
+                    pin: isValidPin6(pinToKeep) ? pinToKeep : DEFAULT_PIN,
+                    sueldoBase: 790000,
+                    deudaAnterior: 0,
+                    months: months,
+                    pagos: [],
+                    updatedAt: Date.now(),
+                    updatedBy: clientId
+                };
+            }
+
+            function normalizeState(parsed) {
+                var base = createEmptyState(DEFAULT_PIN);
+                if (!parsed || typeof parsed !== "object") return base;
+                base.pin = isValidPin6(parsed.pin) ? parsed.pin : DEFAULT_PIN;
+                base.sueldoBase = Number(parsed.sueldoBase) > 0 ? Number(parsed.sueldoBase) : 790000;
+                base.deudaAnterior = Number(parsed.deudaAnterior) >= 0 ? Number(parsed.deudaAnterior) : 0;
+                base.months = parsed.months && typeof parsed.months === "object" ? parsed.months : base.months;
+                base.pagos = Array.isArray(parsed.pagos) ? parsed.pagos : [];
+                base.updatedAt = Number(parsed.updatedAt) || 0;
+                base.updatedBy = parsed.updatedBy || "";
+                return base;
+            }
+
+            function loadLocalState() {
+                try {
+                    var raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) return normalizeState(JSON.parse(raw));
+                } catch (e) {
+                    console.warn("Error al leer localStorage:", e);
+                }
+                return createEmptyState(DEFAULT_PIN);
+            }
+
+            var state = loadLocalState();
+
+            function loadCloudConfig() {
+                try {
+                    var raw = localStorage.getItem(CLOUD_CFG_KEY);
+                    if (raw) {
+                        var cfg = JSON.parse(raw);
+                        return {
+                            roomCode: sanitizeRoomCode(cfg.roomCode),
+                            firebaseConfig: cfg.firebaseConfig || null
+                        };
+                    }
+                } catch (e) {
+                    console.warn("Error al leer config nube:", e);
+                }
+                return { roomCode: DEFAULT_ROOM, firebaseConfig: null };
+            }
+
+            var cloudConfig = loadCloudConfig();
+
+            function saveCloudConfig() {
+                try {
+                    localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudConfig));
+                } catch (e) {
+                    console.warn("Error al guardar config nube:", e);
+                }
+            }
+
+            function setSyncBadge(mode, label) {
+                var badge = document.getElementById("sync-badge");
+                var text = document.getElementById("sync-label");
+                if (!badge || !text) return;
+                badge.className = "sync-badge" + (mode ? " " + mode : "");
+                text.textContent = label;
+            }
+
+            function saveLocalState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (e) {
+                    console.warn("Error al guardar localStorage:", e);
+                }
+            }
+
+            function pushToCloud() {
+                if (!cloudReady || !cloudDb || applyingRemoteSnapshot) return;
+                var room = sanitizeRoomCode(cloudConfig.roomCode);
+                var ref = doc(cloudDb, "acyc_planillas", room);
+                var payload = {
+                    pin: state.pin,
+                    sueldoBase: state.sueldoBase,
+                    deudaAnterior: state.deudaAnterior,
+                    months: state.months,
+                    pagos: state.pagos,
+                    updatedAt: Date.now(),
+                    updatedBy: clientId
+                };
+                state.updatedAt = payload.updatedAt;
+                state.updatedBy = payload.updatedBy;
+                setDoc(ref, payload, { merge: true }).then(function () {
+                    setSyncBadge("live", "En vivo · " + room);
+                }).catch(function (err) {
+                    console.warn("Error sincronizando Firestore:", err);
+                    setSyncBadge("error", "Error Nube");
+                });
+            }
+
+            function saveState() {
+                saveLocalState();
+                pushToCloud();
+            }
+
+            function parseFirebaseConfigInput(rawText) {
+                var trimmed = String(rawText || "").trim();
+                if (!trimmed) return null;
+                // Acepta JSON válido o un objeto pegado desde consola de Firebase
+                try {
+                    return JSON.parse(trimmed);
+                } catch (e) {
+                    var normalized = trimmed
+                        .replace(/^\s*(const|let|var)\s+firebaseConfig\s*=\s*/i, "")
+                        .replace(/;\s*$/, "")
+                        .replace(/([a-zA-Z0-9_]+)\s*:/g, '"$1":')
+                        .replace(/'/g, '"');
+                    return JSON.parse(normalized);
+                }
+            }
+
+            async function connectCloud(newRoomCode, rawConfigText) {
+                if (cloudUnsub) {
+                    cloudUnsub();
+                    cloudUnsub = null;
+                }
+                cloudReady = false;
+                cloudDb = null;
+
+                var roomCode = sanitizeRoomCode(newRoomCode);
+                var cfgObj = parseFirebaseConfigInput(rawConfigText);
+
+                if (!cfgObj || !cfgObj.apiKey || !cfgObj.projectId) {
+                    cloudConfig = { roomCode: roomCode, firebaseConfig: null };
+                    saveCloudConfig();
+                    setSyncBadge("", "Modo Local");
+                    return;
+                }
+
+                setSyncBadge("", "Conectando...");
+                try {
+                    var existingApps = getApps();
+                    for (var i = 0; i < existingApps.length; i++) {
+                        await deleteApp(existingApps[i]);
+                    }
+                    var app = initializeApp(cfgObj);
+                    var auth = getAuth(app);
+                    await signInAnonymously(auth);
+                    var db = getFirestore(app);
+                    cloudDb = db;
+                    cloudReady = true;
+
+                    cloudConfig = { roomCode: roomCode, firebaseConfig: cfgObj };
+                    saveCloudConfig();
+
+                    var ref = doc(db, "acyc_planillas", roomCode);
+                    cloudUnsub = onSnapshot(ref, function (snap) {
+                        if (!snap.exists()) {
+                            // Si la sala aún no existe en la nube, subimos el estado actual
+                            pushToCloud();
+                            return;
+                        }
+                        var remote = snap.data();
+                        if (!remote) return;
+                        // Evitar eco inmediato si el cambio vino de este mismo navegador
+                        if (remote.updatedBy === clientId && Math.abs((remote.updatedAt || 0) - (state.updatedAt || 0)) < 1500) {
+                            setSyncBadge("live", "En vivo · " + roomCode);
+                            return;
+                        }
+                        applyingRemoteSnapshot = true;
+                        state = normalizeState(remote);
+                        saveLocalState();
+                        renderAll();
+                        applyingRemoteSnapshot = false;
+                        setSyncBadge("live", "En vivo · " + roomCode);
+                    }, function (err) {
+                        console.warn("Error en listener Firestore:", err);
+                        setSyncBadge("error", "Sin permiso Nube");
+                    });
+
+                    setSyncBadge("live", "En vivo · " + roomCode);
+                } catch (err) {
+                    cloudReady = false;
+                    cloudDb = null;
+                    setSyncBadge("error", "Error Nube");
+                    throw err;
+                }
+            }
+
+            function ensureMonth(year, month) {
+                var key = getMonthKey(year, month);
+                if (!state.months[key]) {
+                    state.months[key] = createMonthDays(year, month);
+                }
+                return state.months[key];
+            }
+
+            function formatARS(num) {
+                var val = Number(num) || 0;
+                return "$ " + val.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            }
+
+            function formatARSInt(num) {
+                var val = Number(num) || 0;
+                return "$ " + val.toLocaleString("es-AR", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+            }
+
+            function formatDateAR(iso) {
+                if (!iso || iso.indexOf("-") === -1) return "";
+                var parts = iso.split("-");
+                return parts[2] + "/" + parts[1] + "/" + parts[0];
+            }
+
+            function showToast(msg) {
+                var t = document.getElementById("toast");
+                if (!t) return;
+                t.textContent = msg;
+                t.classList.add("show");
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    t.classList.remove("show");
+                }, 2500);
+            }
+
+            function shakeEl(el) {
+                el.classList.remove("shake");
+                void el.offsetWidth;
+                el.classList.add("shake");
+                setTimeout(function () {
+                    el.classList.remove("shake");
+                }, 400);
+            }
+
+            function calcMonth(key) {
+                var days = state.months[key] || [];
+                var totalBaseHours = 0;
+                var workedHours = 0;
+                var extra50Hours = 0;
+                var extra100Hours = 0;
+
+                for (var i = 0; i < days.length; i++) {
+                    var d = days[i];
+                    var std = getStandardHours(d.dow);
+                    totalBaseHours += std;
+                    if (d.estado === "Asistió" && std > 0) workedHours += std;
+                    extra50Hours += Number(d.extra50) || 0;
+                    extra100Hours += Number(d.extra100) || 0;
+                }
+
+                var valorHora = totalBaseHours > 0 ? (Number(state.sueldoBase) / totalBaseHours) : 0;
+                var devengado = (workedHours * valorHora) + (extra50Hours * valorHora * 1.5) + (extra100Hours * valorHora * 2);
+
+                var pagosMes = 0;
+                for (var j = 0; j < state.pagos.length; j++) {
+                    if (state.pagos[j].mesKey === key) {
+                        pagosMes += Number(state.pagos[j].monto) || 0;
+                    }
+                }
+
+                return {
+                    totalBaseHours: totalBaseHours,
+                    workedHours: workedHours,
+                    extra50Hours: extra50Hours,
+                    extra100Hours: extra100Hours,
+                    valorHora: valorHora,
+                    devengado: devengado,
+                    pagosMes: pagosMes
+                };
+            }
+
+            function calcTotals() {
+                var totalDevengado = 0;
+                var keys = Object.keys(state.months);
+                for (var i = 0; i < keys.length; i++) {
+                    totalDevengado += calcMonth(keys[i]).devengado;
+                }
+                var totalPagado = 0;
+                for (var j = 0; j < state.pagos.length; j++) {
+                    totalPagado += Number(state.pagos[j].monto) || 0;
+                }
+                var deuda = Number(state.deudaAnterior) || 0;
+                return {
+                    totalDevengado: totalDevengado,
+                    totalPagado: totalPagado,
+                    deuda: deuda,
+                    saldoHoy: deuda + totalDevengado - totalPagado
+                };
+            }
+
+            function renderMonthsGrid() {
+                document.getElementById("year-display").textContent = String(activeYear);
+                var grid = document.getElementById("months-grid");
+                grid.innerHTML = "";
+                for (var m = 1; m <= 12; m++) {
+                    (function (monthNum) {
+                        var btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.className = "month-btn" + (monthNum === activeMonth ? " active" : "");
+                        btn.textContent = MESES_CORTOS[monthNum - 1];
+                        btn.addEventListener("click", function () {
+                            activeMonth = monthNum;
+                            ensureMonth(activeYear, activeMonth);
+                            renderAll();
+                        });
+                        grid.appendChild(btn);
+                    })(m);
+                }
+            }
+
+            function renderRole() {
+                var btnEmp = document.getElementById("role-btn-emp");
+                var btnAdm = document.getElementById("role-btn-adm");
+                var banner = document.getElementById("role-banner");
+                if (activeRole === "Empleado") {
+                    btnEmp.className = "role-btn active-emp";
+                    btnAdm.className = "role-btn";
+                    banner.className = "role-banner";
+                    banner.innerHTML = 'Modo activo: <strong>Empleado</strong> · L-J 9 hs (08:00 a 17:00) | V 8 hs (08:00 a 16:00)';
+                } else {
+                    btnEmp.className = "role-btn";
+                    btnAdm.className = "role-btn active-adm";
+                    banner.className = "role-banner admin-mode";
+                    banner.innerHTML = 'Modo activo: <strong>Administración</strong> · AC&amp;C Aldo Costamagna &amp; Compañía';
+                }
+            }
+
+            function renderResumen() {
+                var key = getMonthKey(activeYear, activeMonth);
+                var m = calcMonth(key);
+                var totals = calcTotals();
+
+                var saldoEl = document.getElementById("res-saldo-hoy");
+                saldoEl.textContent = formatARS(totals.saldoHoy);
+                saldoEl.className = "hero-amount" + (totals.saldoHoy > 0.01 ? " pending" : "");
+
+                document.getElementById("res-period-note").textContent = MESES_LARGOS[activeMonth - 1] + " " + activeYear + " · Valor hora normal: " + formatARS(m.valorHora);
+                document.getElementById("res-sueldo-base").textContent = formatARSInt(state.sueldoBase);
+                document.getElementById("res-deuda").textContent = formatARS(totals.deuda);
+                document.getElementById("res-devengado").textContent = formatARS(m.devengado);
+                document.getElementById("res-horas-trabajadas").textContent = m.workedHours + " / " + m.totalBaseHours + " hs · +" + (m.extra50Hours + m.extra100Hours) + " ext";
+                document.getElementById("res-pagado").textContent = formatARS(totals.totalPagado);
+                document.getElementById("res-pagos-count-sub").textContent = state.pagos.length + (state.pagos.length === 1 ? " pago cargado" : " pagos cargados");
+            }
+
+            function renderDias() {
+                var key = getMonthKey(activeYear, activeMonth);
+                var days = ensureMonth(activeYear, activeMonth);
+                var m = calcMonth(key);
+
+                document.getElementById("dias-title").textContent = MESES_LARGOS[activeMonth - 1] + " " + activeYear;
+                document.getElementById("dias-counter").textContent = m.workedHours + " / " + m.totalBaseHours + " hs hábiles";
+
+                var list = document.getElementById("days-list");
+                list.innerHTML = "";
+
+                days.forEach(function (d, idx) {
+                    var std = getStandardHours(d.dow);
+                    var worked = (d.estado === "Asistió") ? std : 0;
+                    var dayPay = (worked * m.valorHora) + ((Number(d.extra50) || 0) * m.valorHora * 1.5) + ((Number(d.extra100) || 0) * m.valorHora * 2);
+                    var dd = d.dia < 10 ? "0" + d.dia : String(d.dia);
+                    var mm = activeMonth < 10 ? "0" + activeMonth : String(activeMonth);
+
+                    var card = document.createElement("div");
+                    card.className = "day-card";
+
+                    var top = document.createElement("div");
+                    top.className = "day-top";
+
+                    var left = document.createElement("div");
+                    left.className = "day-left";
+
+                    var badge = document.createElement("div");
+                    badge.className = "day-badge" + (std > 0 ? " workday" : "");
+                    badge.innerHTML = '<span class="day-dow">' + DIAS_SEMANA[d.dow] + '</span><span class="day-num">' + dd + "/" + mm + "</span>";
+
+                    var ctrl = document.createElement("div");
+                    ctrl.className = "day-ctrl";
+
+                    var sel = document.createElement("select");
+                    sel.className = "day-select";
+                    ESTADOS.forEach(function (est) {
+                        var opt = document.createElement("option");
+                        opt.value = est;
+                        opt.textContent = est;
+                        if (d.estado === est) opt.selected = true;
+                        sel.appendChild(opt);
+                    });
+                    sel.addEventListener("change", function () {
+                        state.months[key][idx].estado = sel.value;
+                        saveState();
+                        renderResumen();
+                        renderDias();
+                        showToast("Estado actualizado");
+                    });
+
+                    var meta = document.createElement("div");
+                    meta.className = "day-meta";
+                    var extraTxt = "";
+                    if (d.extra50 > 0) extraTxt += " · +" + d.extra50 + "h 50%";
+                    if (d.extra100 > 0) extraTxt += " · +" + d.extra100 + "h 100%";
+                    var franjaTxt = std === 9 ? "08:00–17:00" : (std === 8 ? "08:00–16:00" : "Fin de semana");
+                    meta.textContent = "Base: " + std + " hs (" + franjaTxt + ")" + extraTxt;
+
+                    ctrl.appendChild(sel);
+                    ctrl.appendChild(meta);
+                    left.appendChild(badge);
+                    left.appendChild(ctrl);
+
+                    var pay = document.createElement("div");
+                    pay.className = "day-pay" + (dayPay > 0 ? " has-pay" : "");
+                    pay.textContent = formatARS(dayPay);
+
+                    top.appendChild(left);
+                    top.appendChild(pay);
+
+                    var extras = document.createElement("div");
+                    extras.className = "day-extras";
+
+                    var btnSub = document.createElement("button");
+                    btnSub.type = "button";
+                    btnSub.className = "extra-btn";
+                    btnSub.textContent = "-1h";
+                    btnSub.addEventListener("click", function () {
+                        if (state.months[key][idx].extra100 > 0) {
+                            state.months[key][idx].extra100 -= 1;
+                        } else if (state.months[key][idx].extra50 > 0) {
+                            state.months[key][idx].extra50 -= 1;
+                        } else {
+                            return;
+                        }
+                        saveState();
+                        renderResumen();
+                        renderDias();
+                        showToast("Hora extra quitada");
+                    });
+
+                    var btn50 = document.createElement("button");
+                    btn50.type = "button";
+                    btn50.className = "extra-btn e50";
+                    btn50.textContent = "+1h 50%";
+                    btn50.addEventListener("click", function () {
+                        state.months[key][idx].extra50 = (Number(state.months[key][idx].extra50) || 0) + 1;
+                        saveState();
+                        renderResumen();
+                        renderDias();
+                        showToast("+1h extra 50% sumada");
+                    });
+
+                    var btn100 = document.createElement("button");
+                    btn100.type = "button";
+                    btn100.className = "extra-btn e100";
+                    btn100.textContent = "+1h 100%";
+                    btn100.addEventListener("click", function () {
+                        state.months[key][idx].extra100 = (Number(state.months[key][idx].extra100) || 0) + 1;
+                        saveState();
+                        renderResumen();
+                        renderDias();
+                        showToast("+1h extra 100% sumada");
+                    });
+
+                    extras.appendChild(btnSub);
+                    extras.appendChild(btn50);
+                    extras.appendChild(btn100);
+
+                    card.appendChild(top);
+                    card.appendChild(extras);
+                    list.appendChild(card);
+                });
+            }
+
+            function openPagoModal() {
+                var now = new Date();
+                var mm = now.getMonth() + 1;
+                var dd = now.getDate();
+                document.getElementById("pago-fecha").value = now.getFullYear() + "-" + (mm < 10 ? "0" + mm : mm) + "-" + (dd < 10 ? "0" + dd : dd);
+                document.getElementById("pago-monto").value = "";
+                document.getElementById("pago-concepto").value = "";
+                document.getElementById("pago-autor").value = activeRole;
+                openModal("modal-pago");
+            }
+
+            function renderPagos() {
+                var key = getMonthKey(activeYear, activeMonth);
+                var m = calcMonth(key);
+                var totals = calcTotals();
+
+                document.getElementById("pagos-total-mes").textContent = formatARS(m.pagosMes);
+                document.getElementById("pagos-total-hist").textContent = formatARS(totals.totalPagado);
+                document.getElementById("pagos-count").textContent = state.pagos.length + (state.pagos.length === 1 ? " registro" : " registros");
+
+                var list = document.getElementById("payments-list");
+                list.innerHTML = "";
+
+                if (state.pagos.length === 0) {
+                    var empty = document.createElement("div");
+                    empty.className = "empty-state";
+                    empty.innerHTML = "<p>No hay pagos registrados todavía.<br>Cargá el primero para llevar el control al día.</p>";
+                    list.appendChild(empty);
+                    return;
+                }
+
+                var sorted = state.pagos.slice().sort(function (a, b) {
+                    return (b.fecha || "").localeCompare(a.fecha || "");
+                });
+
+                sorted.forEach(function (p) {
+                    var item = document.createElement("div");
+                    item.className = "payment-item";
+
+                    var info = document.createElement("div");
+                    var pillClass = p.autor === "Administración" ? "pill admin" : "pill emp";
+                    info.innerHTML =
+                        '<div><span class="val-green" style="font-weight:800;">' + formatARS(p.monto) + '</span>' +
+                        '<span class="' + pillClass + '">' + (p.autor || "Empleado") + '</span></div>' +
+                        '<div style="font-size:12px;color:#fff;margin-top:3px;">' + (p.concepto || "Pago / Adelanto") + '</div>' +
+                        '<div style="font-size:11px;color:#94a3b8;margin-top:2px;">' + formatDateAR(p.fecha) + ' · Mes ' + (p.mesKey || key) + '</div>';
+
+                    var btnDel = document.createElement("button");
+                    btnDel.type = "button";
+                    btnDel.className = "btn btn-danger";
+                    btnDel.textContent = "Eliminar";
+                    btnDel.addEventListener("click", function () {
+                        state.pagos = state.pagos.filter(function (x) { return x.id !== p.id; });
+                        saveState();
+                        renderAll();
+                        showToast("Pago eliminado");
+                    });
+
+                    item.appendChild(info);
+                    item.appendChild(btnDel);
+                    list.appendChild(item);
+                });
+            }
+
+            function renderAll() {
+                renderMonthsGrid();
+                renderRole();
+                renderResumen();
+                renderDias();
+                renderPagos();
+            }
+
+            function switchTab(tab) {
+                var tabs = ["resumen", "dias", "pagos"];
+                tabs.forEach(function (t) {
+                    document.getElementById("tab-btn-" + t).className = "tab-btn" + (t === tab ? " active" : "");
+                    document.getElementById("panel-" + t).className = "tab-panel" + (t === tab ? " active" : "");
+                });
+            }
+
+            function openModal(id) {
+                document.getElementById(id).classList.add("open");
+            }
+
+            function closeModal(id) {
+                document.getElementById(id).classList.remove("open");
+            }
+
+            function showResetVerifyView() {
+                document.getElementById("reset-view-verify").style.display = "block";
+                document.getElementById("reset-view-change").style.display = "none";
+                document.getElementById("input-reset-pin").value = "";
+                document.getElementById("reset-pin-error").textContent = "";
+                setTimeout(function () {
+                    document.getElementById("input-reset-pin").focus();
+                }, 60);
+            }
+
+            function showResetChangeView() {
+                document.getElementById("reset-view-verify").style.display = "none";
+                document.getElementById("reset-view-change").style.display = "block";
+                document.getElementById("input-pin-actual").value = "";
+                document.getElementById("input-pin-nuevo").value = "";
+                document.getElementById("change-pin-error").textContent = "";
+                document.getElementById("change-pin-success").textContent = "";
+                setTimeout(function () {
+                    document.getElementById("input-pin-actual").focus();
+                }, 60);
+            }
+
+            function copyWhatsApp() {
+                var key = getMonthKey(activeYear, activeMonth);
+                var m = calcMonth(key);
+                var totals = calcTotals();
+                var text = [
+                    "AC&C — Aldo Costamagna & Compañía (Metalúrgica, Santa Fe Capital)",
+                    "Código de Planilla: " + cloudConfig.roomCode,
+                    "Control de Sueldo - " + MESES_LARGOS[activeMonth - 1] + " " + activeYear,
+                    "Sueldo Base: " + formatARS(state.sueldoBase),
+                    "Valor Hora Normal: " + formatARS(m.valorHora),
+                    "Deuda Anterior: " + formatARS(totals.deuda),
+                    "Devengado del Mes: " + formatARS(m.devengado) + " (" + m.workedHours + "/" + m.totalBaseHours + " hs, +" + (m.extra50Hours + m.extra100Hours) + " hs extras)",
+                    "Total Pagado / Adelantos: " + formatARS(totals.totalPagado),
+                    "SALDO PENDIENTE A COBRAR: " + formatARS(totals.saldoHoy)
+                ].join("\n");
+
+                var ta = document.createElement("textarea");
+                ta.value = text;
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                try {
+                    document.execCommand("copy");
+                    showToast("Resumen copiado para WhatsApp");
+                } catch (e) {
+                    showToast("No se pudo copiar");
+                }
+                document.body.removeChild(ta);
+            }
+
+            function exportCSV() {
+                var rows = [
+                    ['"AC&C — Aldo Costamagna & Compañía (Metalúrgica, Santa Fe Capital)"'],
+                    ["Fecha", "Mes", "Monto", "Cargado Por", "Nota"]
+                ];
+                state.pagos.forEach(function (p) {
+                    rows.push([
+                        formatDateAR(p.fecha),
+                        p.mesKey || "",
+                        Number(p.monto) || 0,
+                        p.autor || "",
+                        '"' + (p.concepto || "").replace(/"/g, '""') + '"'
+                    ]);
+                });
+                var csv = rows.map(function (r) { return r.join(","); }).join("\n");
+                var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement("a");
+                a.href = url;
+                a.download = "Reporte_Sueldo_ACyC_Aldo_Costamagna_Compania_" + activeYear + ".csv";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast("CSV exportado correctamente");
+            }
+
+            // Listeners de Nube
+            document.getElementById("btn-open-cloud").addEventListener("click", function () {
+                document.getElementById("cloud-room-code").value = cloudConfig.roomCode || DEFAULT_ROOM;
+                document.getElementById("cloud-firebase-json").value = cloudConfig.firebaseConfig ? JSON.stringify(cloudConfig.firebaseConfig, null, 2) : "";
+                document.getElementById("cloud-error").textContent = "";
+                document.getElementById("cloud-success").textContent = "";
+                openModal("modal-cloud");
+            });
+
+            document.getElementById("btn-cancel-cloud").addEventListener("click", function () {
+                closeModal("modal-cloud");
+            });
+
+            document.getElementById("btn-cloud-disconnect").addEventListener("click", function () {
+                connectCloud(document.getElementById("cloud-room-code").value, "").then(function () {
+                    document.getElementById("cloud-error").textContent = "";
+                    document.getElementById("cloud-success").textContent = "Modo local activado.";
+                    showToast("Modo local activado");
+                });
+            });
+
+            document.getElementById("form-cloud").addEventListener("submit", function (e) {
+                e.preventDefault();
+                var errEl = document.getElementById("cloud-error");
+                var okEl = document.getElementById("cloud-success");
+                errEl.textContent = "";
+                okEl.textContent = "";
+
+                var roomVal = document.getElementById("cloud-room-code").value;
+                var cfgText = document.getElementById("cloud-firebase-json").value;
+
+                connectCloud(roomVal, cfgText).then(function () {
+                    okEl.textContent = cloudReady ? "Conectado en tiempo real." : "Código guardado en modo local.";
+                    showToast(cloudReady ? "Sincronización en vivo activa" : "Código guardado");
+                    setTimeout(function () {
+                        closeModal("modal-cloud");
+                    }, 700);
+                }).catch(function () {
+                    errEl.textContent = "Credenciales inválidas. Revisá apiKey y projectId o usá Modo Local.";
+                });
+            });
+
+            // Listeners de navegación y controles
+            document.getElementById("btn-prev-year").addEventListener("click", function () {
+                activeYear -= 1;
+                ensureMonth(activeYear, activeMonth);
+                renderAll();
+            });
+            document.getElementById("btn-next-year").addEventListener("click", function () {
+                activeYear += 1;
+                ensureMonth(activeYear, activeMonth);
+                renderAll();
+            });
+
+            document.getElementById("role-btn-emp").addEventListener("click", function () {
+                activeRole = "Empleado";
+                renderRole();
+            });
+            document.getElementById("role-btn-adm").addEventListener("click", function () {
+                activeRole = "Administración";
+                renderRole();
+            });
+
+            document.getElementById("tab-btn-resumen").addEventListener("click", function () { switchTab("resumen"); });
+            document.getElementById("tab-btn-dias").addEventListener("click", function () { switchTab("dias"); });
+            document.getElementById("tab-btn-pagos").addEventListener("click", function () { switchTab("pagos"); });
+
+            document.getElementById("btn-open-pago").addEventListener("click", openPagoModal);
+            document.getElementById("btn-open-pago-tab").addEventListener("click", openPagoModal);
+            document.getElementById("btn-cancel-pago").addEventListener("click", function () { closeModal("modal-pago"); });
+
+            document.getElementById("btn-open-sueldo").addEventListener("click", function () {
+                document.getElementById("input-sueldo").value = state.sueldoBase;
+                openModal("modal-sueldo");
+            });
+            document.getElementById("btn-cancel-sueldo").addEventListener("click", function () { closeModal("modal-sueldo"); });
+
+            document.getElementById("btn-open-deuda").addEventListener("click", function () {
+                document.getElementById("input-deuda").value = state.deudaAnterior;
+                openModal("modal-deuda");
+            });
+            document.getElementById("btn-cancel-deuda").addEventListener("click", function () { closeModal("modal-deuda"); });
+
+            // Reinicio protegido con PIN de 6 dígitos
+            document.getElementById("btn-reset-all").addEventListener("click", function () {
+                showResetVerifyView();
+                openModal("modal-reset");
+            });
+            document.getElementById("btn-cancel-reset").addEventListener("click", function () {
+                closeModal("modal-reset");
+            });
+            document.getElementById("btn-go-change-pin").addEventListener("click", showResetChangeView);
+            document.getElementById("btn-back-to-reset").addEventListener("click", showResetVerifyView);
+
+            document.getElementById("form-reset-pin").addEventListener("submit", function (e) {
+                e.preventDefault();
+                var inputEl = document.getElementById("input-reset-pin");
+                var errEl = document.getElementById("reset-pin-error");
+                var entered = inputEl.value.trim();
+
+                if (!/^\d{6}$/.test(entered)) {
+                    errEl.textContent = "Ingresá un PIN numérico de exactamente 6 dígitos.";
+                    shakeEl(inputEl);
+                    inputEl.focus();
+                    return;
+                }
+
+                if (entered !== state.pin) {
+                    errEl.textContent = "PIN incorrecto. No se borraron los datos.";
+                    shakeEl(inputEl);
+                    inputEl.value = "";
+                    inputEl.focus();
+                    return;
+                }
+
+                var currentPin = state.pin;
+                state = createEmptyState(currentPin);
+                activeYear = 2026;
+                activeMonth = 12;
+                saveState();
+                closeModal("modal-reset");
+                renderAll();
+                showToast("Planilla reiniciada a $ 0,00");
+            });
+
+            document.getElementById("form-change-pin").addEventListener("submit", function (e) {
+                e.preventDefault();
+                var actualEl = document.getElementById("input-pin-actual");
+                var nuevoEl = document.getElementById("input-pin-nuevo");
+                var errEl = document.getElementById("change-pin-error");
+                var okEl = document.getElementById("change-pin-success");
+
+                errEl.textContent = "";
+                okEl.textContent = "";
+
+                var actual = actualEl.value.trim();
+                var nuevo = nuevoEl.value.trim();
+
+                if (actual !== state.pin) {
+                    errEl.textContent = "El PIN actual de 6 dígitos es incorrecto.";
+                    shakeEl(actualEl);
+                    actualEl.value = "";
+                    actualEl.focus();
+                    return;
+                }
+
+                if (!/^\d{6}$/.test(nuevo)) {
+                    errEl.textContent = "El nuevo PIN debe tener exactamente 6 números.";
+                    shakeEl(nuevoEl);
+                    nuevoEl.focus();
+                    return;
+                }
+
+                state.pin = nuevo;
+                saveState();
+                actualEl.value = "";
+                nuevoEl.value = "";
+                okEl.textContent = "PIN de 6 dígitos actualizado.";
+                showToast("PIN de 6 dígitos guardado");
+                setTimeout(showResetVerifyView, 900);
+            });
+
+            document.getElementById("btn-copy-whatsapp").addEventListener("click", copyWhatsApp);
+            document.getElementById("btn-copy-whatsapp-resumen").addEventListener("click", copyWhatsApp);
+            document.getElementById("btn-export-csv").addEventListener("click", exportCSV);
+            document.getElementById("btn-export-csv-resumen").addEventListener("click", exportCSV);
+
+            document.getElementById("btn-mark-all-worked").addEventListener("click", function () {
+                var days = ensureMonth(activeYear, activeMonth);
+                days.forEach(function (d) {
+                    if (d.dow >= 1 && d.dow <= 5) d.estado = "Asistió";
+                });
+                saveState();
+                renderAll();
+                showToast("Todos los hábiles marcados: Asistió");
+            });
+
+            document.getElementById("btn-mark-all-pending").addEventListener("click", function () {
+                var days = ensureMonth(activeYear, activeMonth);
+                days.forEach(function (d) {
+                    if (d.dow >= 1 && d.dow <= 5) d.estado = "Por Trabajar";
+                    d.extra50 = 0;
+                    d.extra100 = 0;
+                });
+                saveState();
+                renderAll();
+                showToast("Días hábiles reseteados");
+            });
+
+            document.getElementById("form-pago").addEventListener("submit", function (e) {
+                e.preventDefault();
+                var monto = parseFloat(document.getElementById("pago-monto").value);
+                if (isNaN(monto) || monto <= 0) return;
+                state.pagos.push({
+                    id: "p_" + Date.now() + "_" + Math.floor(Math.random() * 9999),
+                    fecha: document.getElementById("pago-fecha").value,
+                    monto: monto,
+                    concepto: document.getElementById("pago-concepto").value.trim() || "Pago / Adelanto",
+                    autor: document.getElementById("pago-autor").value,
+                    mesKey: getMonthKey(activeYear, activeMonth)
+                });
+                saveState();
+                closeModal("modal-pago");
+                renderAll();
+                showToast("Pago guardado correctamente");
+            });
+
+            document.getElementById("form-sueldo").addEventListener("submit", function (e) {
+                e.preventDefault();
+                var val = parseFloat(document.getElementById("input-sueldo").value);
+                if (isNaN(val) || val <= 0) return;
+                state.sueldoBase = val;
+                saveState();
+                closeModal("modal-sueldo");
+                renderAll();
+                showToast("Sueldo base actualizado");
+            });
+
+            document.getElementById("form-deuda").addEventListener("submit", function (e) {
+                e.preventDefault();
+                var val = parseFloat(document.getElementById("input-deuda").value);
+                if (isNaN(val) || val < 0) return;
+                state.deudaAnterior = val;
+                saveState();
+                closeModal("modal-deuda");
+                renderAll();
+                showToast("Deuda anterior actualizada");
+            });
+
+            ["modal-cloud", "modal-pago", "modal-sueldo", "modal-deuda", "modal-reset"].forEach(function (id) {
+                var el = document.getElementById(id);
+                el.addEventListener("click", function (e) {
+                    if (e.target === el) closeModal(id);
+                });
+            });
+
+            renderAll();
+
+            // Si ya había credenciales guardadas, reconecta en silencio al abrir
+            if (cloudConfig.firebaseConfig && cloudConfig.firebaseConfig.apiKey && cloudConfig.firebaseConfig.projectId) {
+                connectCloud(cloudConfig.roomCode, JSON.stringify(cloudConfig.firebaseConfig)).catch(function () {
+                    setSyncBadge("error", "Error Nube");
+                });
+            }
+        });
+    </script>
+</body>
+</html>
